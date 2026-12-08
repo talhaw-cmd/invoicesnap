@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="112dp"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp">
+
+        <!-- Header -->
+        <TextView
+            android:id="@+id/tvGreeting"
+            style="@style/Text.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/tvMonthLabel"
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" />
+
+        <!-- Hero: spent this month -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.InvoiceSnap.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/spent_this_month" />
+
+                <TextView
+                    android:id="@+id/tvMonthTotal"
+                    style="@style/Text.Amount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textSize="36sp" />
+
+                <TextView
+                    android:id="@+id/tvMonthCount"
+                    style="@style/Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Quick actions: horizontal tiles, first one highlighted -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="-20dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingEnd="10dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnNewSale"
+                    style="@style/Widget.InvoiceSnap.Tile.Selected"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/new_sale"
+                    app:icon="@drawable/ic_add" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAskAi"
+                    style="@style/Widget.InvoiceSnap.Tile"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/ask_ai"
+                    app:icon="@drawable/ic_ai" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAiInsights"
+                    style="@style/Widget.InvoiceSnap.Tile"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/ai_insights"
+                    app:icon="@drawable/ic_chart" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnReports"
+                    style="@style/Widget.InvoiceSnap.Tile"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/reports"
+                    app:icon="@drawable/ic_chart" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCustomers"
+                    style="@style/Widget.InvoiceSnap.Tile"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/customers"
+                    app:icon="@drawable/ic_people" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSuppliers"
+                    style="@style/Widget.InvoiceSnap.Tile"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/suppliers"
+                    app:icon="@drawable/ic_store" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBudgets"
+                    style="@style/Widget.InvoiceSnap.Tile"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/budgets"
+                    app:icon="@drawable/ic_wallet" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnManual"
+                    style="@style/Widget.InvoiceSnap.Tile"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/add_manually"
+                    app:icon="@drawable/ic_edit" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnVendors"
+                    style="@style/Widget.InvoiceSnap.Tile"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/vendors"
+                    app:icon="@drawable/ic_receipt" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCategories"
+                    style="@style/Widget.InvoiceSnap.Tile"
+                    android:layout_width="108dp"
+                    android:layout_height="88dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/categories"
+                    app:icon="@drawable/ic_label" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Business overview -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardBiz"
+            style="@style/Widget.InvoiceSnap.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/Text.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="@string/business_overview" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/sales_this_month" />
+
+                        <TextView
+                            android:id="@+id/tvBizSales"
+                            style="@style/Text.Value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                        android:textColor="@color/primary"
+                            android:text="-" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/expenses_this_month" />
+
+                        <TextView
+                            android:id="@+id/tvBizPurchases"
+                            style="@style/Text.Value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="-" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/net_profit" />
+
+                        <TextView
+                            android:id="@+id/tvBizProfit"
+                            style="@style/Text.Value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="-" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/sales_count" />
+
+                        <TextView
+                            android:id="@+id/tvBizSalesCount"
+                            style="@style/Text.Value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="-" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/receivables" />
+
+                        <TextView
+                            android:id="@+id/tvBizReceivable"
+                            style="@style/Text.Value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="-" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/payables" />
+
+                        <TextView
+                            android:id="@+id/tvBizPayable"
+                            style="@style/Text.Value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="-" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/unpaid_invoices" />
+
+                        <TextView
+                            android:id="@+id/tvBizUnpaid"
+                            style="@style/Text.Value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="-" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/low_stock_items" />
+
+                        <TextView
+                            android:id="@+id/tvBizLow"
+                            style="@style/Text.Value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="-" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="20dp"
+                    android:background="?attr/colorOutline" />
+
+                <TextView
+                    style="@style/Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/sales_vs_purchases" />
+
+                <com.talha.invoicesnap.ui.views.BarChartView
+                    android:id="@+id/barChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Smart insights -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardInsights"
+            style="@style/Widget.InvoiceSnap.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/Text.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/smart_insights" />
+
+                <LinearLayout
+                    android:id="@+id/insightsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Spending by category -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.InvoiceSnap.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/Text.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/by_category" />
+
+                <com.talha.invoicesnap.ui.views.DonutChartView
+                    android:id="@+id/donut"
+                    android:layout_width="180dp"
+                    android:layout_height="180dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp" />
+
+                <TextView
+                    android:id="@+id/tvEmptyBreakdown"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/no_spending_yet" />
+
+                <LinearLayout
+                    android:id="@+id/breakdownContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Recent invoices -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Text.Section"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/recent_invoices" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSeeAll"
+                style="@style/Widget.InvoiceSnap.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/see_all" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvEmptyRecent"
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="16dp"
+            android:text="@string/no_invoices_hint" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRecent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
