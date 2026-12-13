@@ -1,0 +1,123 @@
+# Scan an invoice
+keywords: scan camera photo capture gallery receipt ocr picture skan raseed tasveer
+Tap the round camera button in the middle of the bottom bar. Take a photo of the receipt or pick one from the gallery. The app reads it with on-device OCR and, if you are online and AI is enabled, with Gemini. Then you land on the Review screen.
+
+# Review and save an invoice
+keywords: review check edit confirm save fields vendor total date confidence correct sahi
+The Review screen shows the extracted vendor, invoice number, date, subtotal, tax, total, category and line items. Fix anything that is wrong and tap Save invoice. A confidence value shows how sure the app is about the extraction. Your corrections are remembered to measure AI accuracy.
+
+# How the AI works
+keywords: ai gemini ocr extraction how works smart model artificial intelligence
+Two real AI parts are used: ML Kit OCR reads the text on the phone, and Gemini (through Firebase AI Logic) reads the receipt image when online. The results are merged with rules that parse totals and dates. You can switch Gemini off in Settings; OCR and manual entry still work.
+
+# Add an invoice manually
+keywords: manual manually type enter add without photo haath se
+On the Home screen tap Add manually. Fill in the vendor, date, total and optional items, then save.
+
+# Duplicate invoices
+keywords: duplicate same twice repeat warning dobara
+When you save, the app checks for an invoice from the same vendor with the same total within 3 days. If it finds one it warns you, and you can choose Save anyway.
+
+# Categories
+keywords: category categories color colour create rename delete default zimra qisam
+Open Categories from the Home screen or Settings. You can add your own categories with a colour, rename them and delete them. Invoices of a deleted category move to Other. The app suggests a category from the vendor name and your past choices.
+
+# Vendors
+keywords: vendor vendors shop store company supplier dukan
+The Vendors screen lists every shop you bought from with the number of invoices and the total spent, sorted by highest spend.
+
+# Invoices list and search
+keywords: invoices list search filter find browse tab
+The Invoices tab lists all invoices, newest first. Use the search box to search by vendor or invoice number and the category chips to filter.
+
+# Invoice detail
+keywords: detail open view edit delete share image photo line items undo
+Tap an invoice to see its details, receipt photo and line items. From there you can edit or delete it. After deleting you can tap Undo.
+
+# Reports
+keywords: reports report chart donut period month year summary analysis average
+The Reports tab shows total spend, number of invoices, average and a category chart for This month, Last 30 days, This year or All time.
+
+# Export to CSV or PDF
+keywords: export csv pdf download share excel file report nikalna
+In the Reports tab choose a period, then tap Export CSV or Export PDF. The file can be shared to other apps.
+
+# Cloud sync and backup
+keywords: sync backup cloud firestore restore firebase upload save online
+Invoices are saved on the phone first and pushed to your cloud account automatically when you are online. In Settings you can tap Sync now, or Restore from cloud to download your invoices again on a new phone. Budgets are stored on the phone only and are not synced.
+
+# Working offline
+keywords: offline internet connection network no wifi data bina
+Without internet you can still scan with OCR, add and edit invoices, and browse everything. Invoices sync later. The offline banner shows at the top when the connection is lost. The chat assistant still answers from data on your phone, with simpler answers.
+
+# Budgets
+keywords: budget budgets limit monthly cap overspend bajet hadd
+Open Budgets from Home or Settings. Tap a category and enter a monthly limit. A progress bar turns orange at 80 percent and red at 100 percent. Enter 0 to remove a budget. Budgets are stored on this phone only.
+
+# Smart alerts
+keywords: alerts notifications notification warning spike price increase smart reminder
+Smart alerts warn you when a budget is nearly used or exceeded, when a category is spending faster than usual, and when an item costs more than last time at the same vendor. Turn them on or off in Settings. On Android 13 and above the app asks for notification permission. The same insights also appear on the Home screen.
+
+# AI assistant chat
+keywords: chat assistant bot ask question rag help talk poochna sawal
+Tap Ask AI on the Home screen. Ask about your spending, vendors, categories or invoices, or how to use the app. The assistant finds the relevant invoices and totals on your phone and Gemini writes the answer from them. Tap an invoice chip under an answer to open it.
+
+# Voice input
+keywords: voice mic microphone speak urdu roman english language awaz bolna
+In the chat, tap the mic button and speak. The UR / EN button chooses Urdu or English recognition. Voice needs a speech service on the phone, usually provided by Google.
+
+# AI monthly summary
+keywords: monthly summary report ai written recap month mahana khulasa
+In the Reports tab tap AI monthly summary. It shows last month's spending and how this month is going, written by Gemini from your numbers. Offline you get a plain numbers version. On the first days of a month a notification tells you it is ready.
+
+# Theme and currency
+keywords: theme dark light mode currency pkr usd change settings rang
+In Settings you can choose System, Light or Dark theme and the default currency. Changing currency changes how amounts are shown and does not convert existing amounts.
+
+# AI accuracy
+keywords: accuracy corrections score statistics how accurate percent
+The AI Accuracy screen in Settings shows, for each field, how often the AI result was kept without change versus corrected by you.
+
+# Privacy and security
+keywords: privacy security safe data key api private permissions
+Your invoices are stored on your phone and in your own cloud account; security rules let each user read only their own data. The Gemini key is not inside the app, it stays with Firebase AI Logic. The assistant sends a summary of your data to Gemini only when you ask a question and AI is enabled.
+
+# Account and login
+keywords: login logout sign signup account password forgot reset email
+Sign up with email and password. Use Forgot password on the login screen to get a reset email. Log out from Settings.
+
+# Create a sales invoice
+keywords: sale sales sell new sale bill customer invoice banana becho bikri tax discount
+On the Home screen tap New sale. Pick or type the customer (leave empty for walk-in), add items by typing a product name or scanning its barcode, set tax percent, and choose the payment status Paid, Unpaid or Partial. Tap Save sale. Stock of the sold products goes down automatically. Open the sale and use the PDF button to print or share the invoice with your business name and logo.
+
+# Payments, unpaid and due dates
+keywords: payment pay paid unpaid partial due date overdue outstanding balance record udhar baqaya receivable payable
+Open any invoice to see its payment card. Tap Record payment to add a full or partial payment; the balance and status update. Set a due date to get reminders. Mark unpaid reverses the payments. On the invoice list use the Unpaid chip to see everything not yet fully paid. Receivables are what customers owe you; payables are what you owe suppliers.
+
+# Customers and suppliers
+keywords: customer supplier party ledger contact phone vendor khata gahak
+Customers and Suppliers are listed from Home or Settings. Each one shows the invoices, payments and outstanding balance (ledger). Suppliers are created automatically from purchase invoices; customers from sales invoices. You can edit the phone and address, call them from the detail screen, or delete one that has no invoices.
+
+# Inventory and stock
+keywords: inventory stock product sku barcode reorder low stock quantity items godown maal
+The Inventory tab lists products with current stock. Add a product with name, barcode, prices and opening stock. Stock is the sum of movements: purchases add, sales subtract, and you can add or remove stock manually with a note. A product is low stock when stock is at or below its reorder level and you get an alert for it.
+
+# Barcode scanning
+keywords: barcode scan scanner qr code product lookup
+Tap the barcode button in Inventory, on a product, or on a sales line. Scanning uses the Google code scanner, so it needs Google Play services and no camera permission. If the code matches a product it opens or adds it; otherwise you can create a new product with that barcode.
+
+# Profit and loss and reports
+keywords: profit loss pnl report reports sales report purchase inventory report csv pdf excel export munafa
+Open Reports from Home or Settings. Choose Sales, Purchases, Profit and loss, Inventory, Customers or Suppliers and a period, then export as CSV (opens in Excel) or PDF. Profit is sales minus purchases and expenses as recorded in the period; it does not include stock valuation changes.
+
+# Business profile and tax
+keywords: business profile name logo address tax gst vat rate settings company
+In Settings open Business profile to set your business name, phone, address, logo, tax name (for example GST) and default tax rate. These appear on sales invoice PDFs and fill the tax field of new sales.
+
+# Recurring expenses
+keywords: recurring monthly rent subscription repeat automatic bill internet
+Settings, Recurring expenses. Add a title, amount and day of month. Once a month on that day (or the next time the app runs) an expense invoice is created automatically. Edit or delete it by tapping the row.
+
+# Activity log
+keywords: activity log history audit changes who what
+Settings, Activity log shows a timeline of what happened: invoices created or deleted, payments, stock changes and recurring expenses.
