@@ -27,7 +27,7 @@ public class GeminiExtractor {
      * Model name. Google retires old model versions, so if you get a "model not found"
      * error, check the current name in the Firebase console / docs and change it here.
      */
-    public static final String MODEL_NAME = "gemini-2.5-flash";
+    public static final String MODEL_NAME = "gemini-1.5-flash";
 
     private static final String PROMPT =
             "You read invoices and receipts. They may be English, Urdu or Roman Urdu, printed or photographed. "
